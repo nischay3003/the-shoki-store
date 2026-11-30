@@ -1,0 +1,12 @@
+{
+  "name": "Chai Pe Lambi Charcha",
+  "image": "/images/hampers/chai-pe-lambi-charcha.jpg",
+  "imageAlt": "Floral tray hamper with roasted snacks, tea, coffee and dates",
+  "price": 1499,
+  "priceIsPlaceholder": true,
+  "availability": "ask",
+  "collections": [
+    "chai-pe-charcha"
+  ],
+  "featured": true
+}

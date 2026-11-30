@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>The Shoki Store: content manager</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/admin/theme.css" />
+  </head>
+  <body>
+    <script>
+      // Stop Decap from auto-starting; we start it ourselves with settings from config.js.
+      window.CMS_MANUAL_INIT = true;
+    </script>
+    <!-- Decap CMS, pinned to an exact version with an integrity hash so the file cannot change under us. -->
+    <script
+      src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"
+      integrity="sha384-Vu0vdYOBhK+2KywHCtNZ9sCqpzkwx358AT6pCSg8om/clLoDzpWYF41jrtEk/WMM"
+      crossorigin="anonymous"
+    ></script>
+    <script src="/admin/config.js"></script>
+    <script>
+      CMS.init({ config: window.SHOKI_CMS_CONFIG });
+    </script>
+    <script src="/admin/preview.js"></script>
+  </body>
+</html>

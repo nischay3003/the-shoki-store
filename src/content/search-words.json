@@ -1,0 +1,19 @@
+{
+  "groups": [
+    { "say": ["cold drink", "soft drink", "drink", "juice", "soda", "cola", "thirsty"], "find": ["beverages"] },
+    { "say": ["dry fruit", "dryfruit", "mewa", "almond", "badam", "cashew", "kaju", "pista"], "find": ["nuts"] },
+    { "say": ["sweet", "mithai", "dessert", "sweet tooth"], "find": ["chocolate", "cookies", "biscuit"] },
+    { "say": ["choco", "chocolaty", "chocolatey", "cocoa"], "find": ["chocolate"] },
+    { "say": ["tea time", "tea", "chai", "coffee"], "find": ["chai", "cookies", "biscuit"] },
+    { "say": ["salty", "spicy", "munchies", "munching", "crunchy", "party snack", "movie night"], "find": ["namkeen", "chips", "nachos"] },
+    { "say": ["snack"], "find": ["namkeen", "chips", "snacks"] },
+    { "say": ["foreign", "international", "import"], "find": ["imported"] },
+    { "say": ["healthy", "diet", "fitness"], "find": ["healthy", "makhana", "nuts"] },
+    { "say": ["basket", "combo", "box"], "find": ["hamper"] },
+    {
+      "say": ["gift", "gifting", "present", "surprise", "birthday", "bday", "anniversary", "wedding", "friend", "girlfriend", "boyfriend", "wife", "husband", "mom", "mum", "mother", "dad", "father", "sister", "brother"],
+      "find": ["gift hamper"]
+    }
+  ],
+  "ignore": ["a", "an", "the", "some", "something", "anything", "item", "product", "for", "to", "of", "my", "me", "i", "we", "want", "need", "looking", "show", "find", "buy", "get", "with", "and", "or", "in", "on", "is", "are", "any", "good", "best", "nice", "please", "idea", "price", "budget", "rs", "rupees", "inr", "under", "below", "above", "over", "than", "less", "more", "within", "upto", "between"]
+}

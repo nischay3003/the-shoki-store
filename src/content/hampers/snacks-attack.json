@@ -1,0 +1,10 @@
+{
+  "name": "Snacks Attack",
+  "image": "/images/hampers/snacks-attack.jpg",
+  "imageAlt": "Gold-handled basket hamper with nacho chips, orange juice and snacks, wrapped in lilac net with a white bow",
+  "price": 749,
+  "priceIsPlaceholder": true,
+  "availability": "ask",
+  "collections": [],
+  "featured": true
+}

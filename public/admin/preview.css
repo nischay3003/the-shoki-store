@@ -1,0 +1,88 @@
+/* Styles for the live preview on the right-hand side of the content manager. */
+body {
+  margin: 0;
+  padding: 24px;
+  background: #f8f0e0;
+  color: #4c1828;
+  font-family: "Montserrat", system-ui, sans-serif;
+}
+
+.note {
+  margin: 0 auto 16px;
+  max-width: 340px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b2338;
+}
+
+.card {
+  margin: 0 auto;
+  max-width: 340px;
+}
+
+.photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e3cb98;
+  font-size: 14px;
+}
+
+.photo.square {
+  aspect-ratio: 1 / 1;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.new {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  border-radius: 999px;
+  background: #4c1828;
+  color: #f8f0e0;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 14px 0 6px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 30px;
+  line-height: 1.05;
+}
+
+p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.brand {
+  color: #6b2338;
+  font-size: 13px;
+}
+
+ul {
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.warning {
+  border-radius: 12px;
+  background: #f4c9d3;
+  padding: 10px 14px;
+  font-size: 13px;
+}

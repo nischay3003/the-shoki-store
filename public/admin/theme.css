@@ -1,0 +1,354 @@
+/*
+  Shoki look for the content manager (Decap CMS).
+
+  Decap has no official theme setting, so these rules match the readable part of its generated
+  class names (e.g. "css-1abc-SidebarContainer"). The Decap version is pinned in index.html.
+  After upgrading it, open the editor and check that the styling still applies. If a rule stops
+  matching, that part simply looks like plain Decap again; editing keeps working.
+*/
+
+:root {
+  --claret: #4c1828;
+  --claret-2: #6b2338;
+  --cream: #f8f0e0;
+  --paper: #fffcf6;
+  --sand: #e3cb98;
+  --lilac: #d9c6ee;
+  --blush: #f4c9d3;
+  --line: #e4d5b8;
+  --sans: "Montserrat", system-ui, sans-serif;
+  --serif: "Cormorant Garamond", Georgia, serif;
+}
+
+html,
+body {
+  background: var(--cream) !important;
+  color: var(--claret) !important;
+}
+
+body,
+#nc-root,
+#nc-root input,
+#nc-root textarea,
+#nc-root button,
+#nc-root a,
+.ReactModalPortal * {
+  font-family: var(--sans) !important;
+}
+
+#nc-root h1,
+#nc-root h2,
+.ReactModalPortal h1 {
+  font-family: var(--serif) !important;
+  font-weight: 700 !important;
+  color: var(--claret) !important;
+}
+
+#nc-root :focus-visible {
+  outline: 3px solid var(--claret) !important;
+  outline-offset: 2px;
+}
+
+/* ---------- Top bar ---------- */
+header[class*="AppHeader"] {
+  background: var(--paper) !important;
+  border-bottom: 3px solid var(--sand);
+  box-shadow: none !important;
+}
+
+[class*="AppHeaderNavLink"],
+button[class*="AppHeaderButton"] {
+  color: var(--claret-2) !important;
+  font-weight: 600 !important;
+}
+
+[class*="AppHeader"] [class*="header-link-active"],
+[class*="AppHeader"] .header-link-active,
+[class*="AppHeaderButton"]:hover {
+  color: var(--claret) !important;
+  background: var(--cream) !important;
+}
+
+li[class*="AppHeaderLogo"] {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+}
+
+li[class*="AppHeaderLogo"] img {
+  height: 40px !important;
+  width: auto !important;
+  max-width: none !important;
+  padding: 0 !important;
+}
+
+[class*="RefreshPreviewButton"],
+[class*="ViewControls"] button,
+header[class*="AppHeader"] [class*="IconWrapper"],
+button[class*="ViewControlsButton"][class*="Active"] {
+  color: var(--claret) !important;
+}
+
+/* ---------- Main buttons: claret pills ---------- */
+a[class*="CollectionTopNewButton"],
+header[class*="AppHeader"] [class*="StyledDropdownButton"],
+button[class*="PublishButton"],
+[class*="PublishedToolbarButton"],
+[class*="LoginButton"],
+button[class*="InsertButton"],
+.ReactModalPortal [class*="UploadButton"] {
+  background-color: var(--claret) !important;
+  color: var(--cream) !important;
+  border-radius: 999px !important;
+  min-height: 44px;
+  padding-left: 22px !important;
+  padding-right: 22px !important;
+  font-weight: 600 !important;
+}
+
+.ReactModalPortal [class*="UploadButton"] {
+  display: inline-flex !important;
+  align-items: center;
+}
+
+a[class*="CollectionTopNewButton"] {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px !important;
+}
+
+a[class*="CollectionTopNewButton"]:hover,
+header[class*="AppHeader"] [class*="StyledDropdownButton"]:hover,
+button[class*="PublishButton"]:hover,
+[class*="LoginButton"]:hover {
+  background-color: var(--claret-2) !important;
+}
+
+[class*="StyledDropdownButton"]::after {
+  top: 50% !important;
+  translate: 0 -50%;
+}
+
+[class*="StyledDropdownButton"] {
+  display: inline-flex !important;
+  align-items: center;
+  border-radius: 999px !important;
+  min-height: 40px;
+  font-weight: 600 !important;
+}
+
+main [class*="StyledDropdownButton"],
+[class*="ToolbarContainer"] [class*="StyledDropdownButton"] {
+  background-color: var(--paper) !important;
+  border: 1.5px solid var(--claret);
+  color: var(--claret) !important;
+}
+
+/* "Publish" for a new or changed entry is the main action. */
+#nc-root [class*="ToolbarContainer"] [class*="-PublishButton"] {
+  background-color: var(--claret) !important;
+  color: var(--cream) !important;
+}
+
+button[class*="DeleteButton"] {
+  border-radius: 999px !important;
+  min-height: 40px;
+}
+
+/* ---------- Side menu ---------- */
+aside[class*="SidebarContainer"] {
+  background: var(--paper) !important;
+  border: 1px solid var(--line);
+  border-radius: 20px !important;
+  box-shadow: none !important;
+  padding-bottom: 14px !important;
+}
+
+h2[class*="SidebarHeading"] {
+  font-size: 28px !important;
+}
+
+input[class*="SearchInput"] {
+  background: var(--cream) !important;
+  border-radius: 999px !important;
+  color: var(--claret) !important;
+}
+
+a[class*="SidebarNavLink"] {
+  margin: 4px 10px;
+  border-radius: 999px;
+  border-left: 0 !important;
+  min-height: 44px;
+  align-items: center;
+  color: var(--claret) !important;
+  font-size: 15px;
+  font-weight: 600 !important;
+}
+
+a[class*="SidebarNavLink"]:hover {
+  background: var(--cream) !important;
+}
+
+a[class*="SidebarNavLink"].sidebar-active,
+a[class*="SidebarNavLink"][aria-current="page"] {
+  background: var(--claret) !important;
+  color: var(--cream) !important;
+}
+
+a[class*="SidebarNavLink"] [class*="IconWrapper"] {
+  color: inherit !important;
+}
+
+/* ---------- Lists of hampers and products ---------- */
+[class*="CollectionTopContainer"] {
+  background: var(--paper) !important;
+  border: 1px solid var(--line);
+  border-radius: 20px !important;
+  box-shadow: none !important;
+}
+
+h1[class*="CollectionTopHeading"] {
+  font-size: 36px !important;
+}
+
+/* The card wrapper draws its own square background; keep only the rounded one. */
+li[class*="ListCard-card"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+a[class*="ListCardLink"],
+[class*="GridCard"] {
+  background: var(--paper) !important;
+  border: 1px solid var(--line);
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  transition:
+    border-color 0.15s,
+    translate 0.15s;
+}
+
+a[class*="ListCardLink"]:hover,
+[class*="GridCard"]:hover {
+  border-color: var(--claret) !important;
+  translate: 0 -2px;
+}
+
+#nc-root a[class*="ListCardLink"] h2,
+#nc-root [class*="GridCard"] h2 {
+  font-family: var(--sans) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+
+/* ---------- Editing screen ---------- */
+[class*="EditorContainer"] [class*="ToolbarContainer"] {
+  background: var(--paper) !important;
+  border-bottom: 3px solid var(--sand);
+  box-shadow: none !important;
+}
+
+a[class*="ToolbarSectionBackLink"] {
+  color: var(--claret) !important;
+}
+
+a[class*="ToolbarSectionBackLink"]:hover {
+  background: var(--cream) !important;
+}
+
+[class*="EditorContainer"],
+[class*="ControlPaneContainer"],
+[class*="PreviewPaneContainer"] {
+  background: var(--cream) !important;
+}
+
+[class*="ControlPaneContainer"] [class*="ControlContainer"] {
+  margin-top: 22px;
+}
+
+label[class*="FieldLabel"] {
+  display: inline-block;
+  background: var(--sand) !important;
+  color: var(--claret) !important;
+  border: 0 !important;
+  border-radius: 8px 8px 0 0 !important;
+  padding: 5px 12px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+}
+
+/* Decap's small corner pieces beside each label do not suit the new colours. */
+label[class*="FieldLabel"]::before,
+label[class*="FieldLabel"]::after {
+  display: none !important;
+}
+
+/* The box around each field. */
+label[class*="FieldLabel"] + * {
+  background-color: var(--paper);
+  border-color: var(--line) !important;
+  border-radius: 0 14px 14px 14px !important;
+  color: var(--claret) !important;
+}
+
+label[class*="FieldLabel"] + *:focus-within {
+  border-color: var(--claret) !important;
+}
+
+/* The field being edited. */
+[class*="ControlContainer"]:focus-within > label[class*="FieldLabel"] {
+  background: var(--claret) !important;
+  color: var(--cream) !important;
+}
+
+p[class*="ControlHint"] {
+  color: var(--claret-2) !important;
+  font-size: 13px !important;
+  padding-top: 4px;
+}
+
+button[class*="FileWidgetButton"],
+button[class*="AddButton"] {
+  border-radius: 999px !important;
+  min-height: 38px;
+  background: var(--lilac) !important;
+  color: var(--claret) !important;
+}
+
+/* Repeating entries (story paragraphs, highlights, Instagram posts). */
+[class*="TopBarContainer"],
+[class*="ObjectWidgetTopBar"],
+[class*="StyledListItemTopBar"],
+[class*="NestedObjectLabel"],
+[class*="SortableListItem"] [class*="ObjectControl"] {
+  background-color: var(--cream) !important;
+  color: var(--claret) !important;
+}
+
+/* "Published" status. */
+[class*="ToolbarContainer"] [class*="PublishedButton"],
+[class*="ToolbarContainer"] [class*="StatusPublished"] {
+  background: var(--lilac) !important;
+  color: var(--claret) !important;
+  border-radius: 999px !important;
+}
+
+button[class*="FileWidgetButtonRemove"] {
+  background: var(--blush) !important;
+}
+
+/* On/off switches: claret when on. */
+button[class*="ToggleContainer"][aria-checked="true"] [class*="ToggleBackground"] {
+  background-color: var(--claret) !important;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 800px) {
+  /* Decap is built for wide screens; let the page scroll sideways rather than overlap. */
+  [class*="CollectionContainer"] {
+    min-width: 0;
+  }
+}

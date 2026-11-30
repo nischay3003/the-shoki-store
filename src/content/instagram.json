@@ -1,0 +1,34 @@
+{
+  "posts": [
+    {
+      "href": "",
+      "image": "",
+      "alt": "Instagram post 1"
+    },
+    {
+      "href": "",
+      "image": "",
+      "alt": "Instagram post 2"
+    },
+    {
+      "href": "",
+      "image": "",
+      "alt": "Instagram post 3"
+    },
+    {
+      "href": "",
+      "image": "",
+      "alt": "Instagram post 4"
+    },
+    {
+      "href": "",
+      "image": "",
+      "alt": "Instagram post 5"
+    },
+    {
+      "href": "",
+      "image": "",
+      "alt": "Instagram post 6"
+    }
+  ]
+}

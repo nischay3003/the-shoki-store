@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+:root {
+  --claret: #4c1828;
+  --claret-2: #6b2338;
+  --cream: #f8f0e0;
+  --sand: #e3cb98;
+  --gold: #c9a24b;
+  --lilac: #d9c6ee;
+  --blush: #f4c9d3;
+}
+
+@theme inline {
+  --color-claret: var(--claret);
+  --color-claret-2: var(--claret-2);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-gold: var(--gold);
+  --color-lilac: var(--lilac);
+  --color-blush: var(--blush);
+  --font-sans: var(--font-montserrat);
+  --font-serif: var(--font-cormorant);
+}
+
+html {
+  background: var(--cream);
+  color: var(--claret);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--claret);
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+}
+
+/* The Shoki bow (real logo artwork), tinted with the current text colour. */
+.brand-bow {
+  background-color: currentColor;
+  -webkit-mask: url("/images/brand/bow.png") center / contain no-repeat;
+  mask: url("/images/brand/bow.png") center / contain no-repeat;
+}
+
+/* Signature motion: the bow unrolls once. */
+@keyframes bow-unroll {
+  from {
+    clip-path: inset(0 50% 0 50%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.bow-unroll {
+  animation: bow-unroll 1s ease-out var(--intro, 0s) both;
+}
+
+/* ---------- Cookie loader ---------- */
+@keyframes cookie-wobble {
+  0%,
+  100% {
+    transform: rotate(-14deg) scale(1);
+  }
+  50% {
+    transform: rotate(14deg) scale(1.06);
+  }
+}
+
+@keyframes crumb-fall {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(10px, 34px);
+    opacity: 0;
+  }
+}
+
+@keyframes chip-pop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+.cookie {
+  animation: cookie-wobble 1.1s ease-in-out infinite;
+  overflow: visible;
+}
+
+.cookie .crumb {
+  animation: crumb-fall 0.9s ease-in infinite;
+}
+
+.cookie .chip {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chip-pop 1.1s ease-in-out infinite;
+}
+
+.cookie .crumb:nth-child(2),
+.cookie .chip:nth-child(2n) {
+  animation-delay: 0.25s;
+}
+
+.cookie .crumb:nth-child(3),
+.cookie .chip:nth-child(3n) {
+  animation-delay: 0.45s;
+}
+
+/* Page-change loader only appears if loading takes noticeably long. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.loader-delay {
+  animation: fade-in 0.2s ease-out 0.25s both;
+}
+
+/* The welcome splash styles live in components/Splash.tsx. */
+
+/* ---------- Page motion (scroll reveal lives in components/ScrollMotion.tsx) ---------- */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 44px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Transform only, so the main photo is painted immediately. */
+@keyframes arch-in {
+  from {
+    translate: 0 70px;
+    scale: 0.9;
+  }
+  to {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  50% {
+    translate: 0 -14px;
+    rotate: 1.5deg;
+  }
+}
+
+@keyframes bow-swing {
+  0%,
+  100% {
+    rotate: -9deg;
+    scale: 1;
+  }
+  50% {
+    rotate: 9deg;
+    scale: 1.12;
+  }
+}
+
+@keyframes pop-up {
+  from {
+    opacity: 0;
+    translate: 0 80px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* The floating WhatsApp bar is hidden where it would cover other buttons: hamper builder and My List. */
+html:has(#my-list) .whatsapp-pop,
+html[data-packing] .whatsapp-pop {
+  display: none;
+}
+
+@keyframes count-pop {
+  from {
+    scale: 0.3;
+  }
+}
+
+@keyframes pack-bounce {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -6deg;
+  }
+  50% {
+    translate: 0 -6px;
+    rotate: 6deg;
+  }
+}
+
+/* Featured Snacks Attack card: products fly into the empty basket, then the finished photo shows. */
+@keyframes quick-pack-drop {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--r));
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes quick-pack-reveal {
+  to {
+    opacity: 0;
+  }
+}
+
+.quick-pack-item {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.quick-pack .quick-pack-item {
+  animation: quick-pack-drop 0.45s cubic-bezier(0.25, 1.35, 0.5, 1) calc(0.25s + var(--i) * 0.09s) both;
+}
+
+/* The finished photo fades in after the wrapped basket has had a short moment. */
+.quick-pack {
+  animation: quick-pack-reveal 0.45s ease-in 3s forwards;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Bouncing basket in the homepage banner. */
+  .pack-bounce {
+    animation: pack-bounce 1.4s ease-in-out infinite;
+  }
+
+  /* Homepage entrance: label, headline, text, buttons, one after another. */
+  .hero-in {
+    animation: rise-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--intro, 0s) + var(--step, 0) * 0.15s);
+  }
+
+  .hero-arch {
+    animation: arch-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--intro, 0s) both;
+  }
+
+  .hero-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .hero-float-late {
+    animation-delay: -2s;
+  }
+
+  .bow-swing {
+    animation: bow-swing 2.8s ease-in-out infinite;
+  }
+
+  /* Mobile WhatsApp button slides up. */
+  .whatsapp-pop {
+    animation: pop-up 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) calc(var(--intro, 0s) + 0.5s) both;
+  }
+
+  /* Cards lift when pointed at. */
+  main li > a,
+  main li .card {
+    transition: translate 0.25s ease;
+  }
+  main li > a:hover,
+  main li .card:hover {
+    translate: 0 -8px;
+  }
+
+  /* The My List count bounces when it changes. */
+  .count-pop {
+    animation: count-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+
+  /* Press feedback on pill-shaped buttons. */
+  a.rounded-full:active,
+  button.rounded-full:active {
+    scale: 0.96;
+  }
+}
+
+:focus-visible {
+  /* Claret ring on light backgrounds; the cream halo keeps it visible on claret sections too. */
+  outline: 2px solid var(--claret);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
